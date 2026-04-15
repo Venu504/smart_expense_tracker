@@ -1,9 +1,10 @@
 from flask import Flask, render_template, request, redirect
 import sqlite3
+import pandas as pd
 
 app = Flask(__name__)
 
-# Create database table (runs once)
+# Create database table
 conn = sqlite3.connect("database.db")
 conn.execute("""
 CREATE TABLE IF NOT EXISTS transactions (
@@ -17,11 +18,19 @@ CREATE TABLE IF NOT EXISTS transactions (
 conn.close()
 
 
+# ✅ HOME (SHOW DATA)
 @app.route("/")
 def home():
-    return render_template("index.html")
+    conn = sqlite3.connect("database.db")
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM transactions")
+    data = cursor.fetchall()
+    conn.close()
+
+    return render_template("index.html", data=data)
 
 
+# ✅ ADD TRANSACTION
 @app.route("/add", methods=["GET", "POST"])
 def add():
     if request.method == "POST":
@@ -38,30 +47,36 @@ def add():
         conn.commit()
         conn.close()
 
-        return redirect("/")  # go back after adding
+        return redirect("/")
 
     return render_template("add.html")
-import pandas as pd
 
+
+# ✅ DELETE TRANSACTION
+@app.route("/delete/<int:id>")
+def delete(id):
+    conn = sqlite3.connect("database.db")
+    conn.execute("DELETE FROM transactions WHERE id = ?", (id,))
+    conn.commit()
+    conn.close()
+
+    return redirect("/")
+
+
+# ✅ REPORT
 @app.route("/report")
 def report():
     conn = sqlite3.connect("database.db")
 
-    # Load data into pandas
     df = pd.read_sql_query("SELECT * FROM transactions", conn)
-
     conn.close()
 
-    # Basic calculations
     total_expense = df[df['type'] == 'expense']['amount'].sum()
     total_income = df[df['type'] == 'income']['amount'].sum()
 
-    # Category-wise expense
     category_expense = df[df['type'] == 'expense'].groupby('category')['amount'].sum()
 
-    # Smart message
     message = ""
-
     if not category_expense.empty:
         top_category = category_expense.idxmax()
         top_amount = category_expense.max()
@@ -69,7 +84,6 @@ def report():
         if top_amount > 3000:
             message = f"You are spending too much on {top_category} ⚠️"
 
-    # Convert data back for HTML
     data = df.values.tolist()
 
     return render_template(
@@ -80,11 +94,6 @@ def report():
         message=message,
         category_expense=category_expense.to_dict()
     )
-def get_data():
-    conn = sqlite3.connect("database.db")
-    df = pd.read_sql_query("SELECT * FROM transactions", conn)
-    conn.close()
-    return df
 
 
 if __name__ == "__main__":

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Transaction</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #2c3e50;
+            padding: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        /* Container */
+        .container {
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><b>💰 Expense Tracker</b></div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/add">Add</a>
+        <a href="/report">Report</a>
+    </div>
+</div>
+
+<!-- Form Section -->
+<div class="container">
+    <div class="form-card">
+
+        <h2>➕ Add Transaction</h2>
+
+        <form method="POST">
+            <label>Type</label>
+            <select name="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <label>Category</label>
+            <input type="text" name="category" required>
+
+            <label>Amount</label>
+            <input type="number" name="amount" required>
+
+            <label>Date</label>
+            <input type="date" name="date" required>
+
+            <button type="submit">Add Transaction</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

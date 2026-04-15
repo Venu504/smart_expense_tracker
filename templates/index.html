@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Expense Tracker</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #2c3e50;
+            padding: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            color: #2c3e50;
+        }
+
+        .hero p {
+            color: #555;
+            font-size: 18px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-add {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-report {
+            background: #2980b9;
+            color: white;
+        }
+
+        /* Features */
+        .features {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><b>💰 Expense Tracker</b></div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/add">Add</a>
+        <a href="/report">Report</a>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>Smart Expense Tracker</h1>
+    <p>Track your income, manage expenses, and gain smart insights</p>
+
+    <a href="/add">
+        <button class="btn btn-add">➕ Add Transaction</button>
+    </a>
+
+    <a href="/report">
+        <button class="btn btn-report">📊 View Report</button>
+    </a>
+</div>
+
+
+</body>
+</html>

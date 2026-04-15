@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f6fa;
+            margin: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #2c3e50;
+            padding: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            display: inline-block;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .income { background: #2ecc71; }
+        .expense { background: #e74c3c; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        ul {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><b>💰 Expense Tracker</b></div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/add">Add</a>
+        <a href="/report">Report</a>
+    </div>
+</div>
+
+<div class="container">
+
+<h1>📊 Expense Dashboard</h1>
+
+<div class="card income">
+    <h3>Total Income</h3>
+    <p>₹ {{ income }}</p>
+</div>
+
+<div class="card expense">
+    <h3>Total Expense</h3>
+    <p>₹ {{ total }}</p>
+</div>
+
+{% if message %}
+<h3 style="color:red;">⚠️ {{ message }}</h3>
+{% endif %}
+
+<h2>Category-wise Spending</h2>
+<ul>
+    {% for category, amount in category_expense.items() %}
+        <li><b>{{ category }}</b>: ₹{{ amount }}</li>
+    {% endfor %}
+</ul>
+
+<h2>All Transactions</h2>
+<table>
+<tr>
+    <th>ID</th>
+    <th>Type</th>
+    <th>Category</th>
+    <th>Amount</th>
+    <th>Date</th>
+</tr>
+
+{% for row in data %}
+<tr>
+    <td>{{ row[0] }}</td>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+    <td>₹{{ row[3] }}</td>
+    <td>{{ row[4] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>
